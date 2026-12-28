@@ -4,29 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Архив переводов Ensemble Stars!</title>
-    <!-- Красивые шрифты с поддержкой кириллицы -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-main: #f4f7fc;
-            --card-bg: #ffffff;
-            --text-dark: #1f2b48;
-            --text-muted: #5a6a8a;
-            --navy-dark: #253b6e;
-            --gold-accent: #f4c44e;
-            --pink-accent: #d946ef;
-            --cyan-accent: #38bdf8;
-            --era-gradient: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
-            --tab-active-bg: #ffffff;
-            --border-color: #e2e8f0;
+            --bg-main: #0b1021;
+            --bg-glow: radial-gradient(circle at 20% 10%, rgba(79, 114, 214, 0.24), transparent 45%),
+                       radial-gradient(circle at 85% 0%, rgba(232, 185, 84, 0.16), transparent 40%),
+                       linear-gradient(180deg, #0b1021 0%, #131c38 55%, #0e152b 100%);
+            --card-bg: rgba(20, 30, 61, 0.88);
+            --card-border: rgba(235, 196, 108, 0.28);
+            --text-main: #f4f6fc;
+            --text-muted: #aeb9d8;
+            --leo-navy: #1b2d63;
+            --leo-royal: #3558b8;
+            --gold: #ecc46b;
+            --gold-bright: #ffe299;
+            --era-gradient: linear-gradient(90deg, #1b2d63 0%, #3d63c9 65%, #8b6c2e 100%);
+            --staff-line: rgba(236, 196, 107, 0.14);
         }
 
-        /* Цветовая схема для Эры (!!) */
         body.era-2 {
-            --era-gradient: linear-gradient(90deg, #6b21a8 0%, #c026d3 100%);
+            --era-gradient: linear-gradient(90deg, #271b59 0%, #5b38a8 60%, #c4923b 100%);
+            --card-border: rgba(196, 146, 59, 0.36);
         }
 
         * {
@@ -37,15 +39,18 @@
 
         body {
             font-family: 'Nunito', sans-serif;
+            background: var(--bg-glow);
             background-color: var(--bg-main);
-            color: var(--text-dark);
-            line-height: 1.5;
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
         }
 
-        /* Верхняя панель GitHub */
+        /* Верхняя панель */
         .top-bar {
-            background-color: #1c2c52;
-            color: #cbd5e1;
+            background: rgba(9, 14, 30, 0.92);
+            border-bottom: 1px solid rgba(236, 196, 107, 0.22);
+            color: var(--text-muted);
             padding: 8px 24px;
             font-size: 13px;
             display: flex;
@@ -54,59 +59,82 @@
             flex-wrap: wrap;
         }
         .top-bar .repo-name {
-            color: #fff;
+            color: var(--gold-bright);
             font-weight: 700;
             font-family: 'Montserrat', sans-serif;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
         .badge-top {
-            border: 1px solid #475569;
-            padding: 2px 8px;
+            border: 1px solid rgba(236, 196, 107, 0.3);
+            color: #dce4fa;
+            padding: 2px 9px;
             border-radius: 12px;
             font-size: 11px;
         }
 
-        /* Баннер / Шапка */
+        /* Шапка в эстетике Лео Цукинаги */
         .hero {
-            background: linear-gradient(135deg, #bae6fd 0%, #fbcfe8 50%, #fef08a 100%);
-            padding: 50px 20px;
-            text-align: center;
             position: relative;
+            padding: 54px 20px 66px;
+            text-align: center;
             overflow: hidden;
-            border-bottom: 4px solid #fff;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 13px,
+                    var(--staff-line) 13px,
+                    var(--staff-line) 14px
+                ),
+                linear-gradient(135deg, #121f47 0%, #243c82 48%, #3c2f59 100%);
+            border-bottom: 2px solid rgba(236, 196, 107, 0.45);
+        }
+        .hero::before {
+            content: "♩ ♪ ♫ ♬ ♛";
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            letter-spacing: 18px;
+            color: rgba(255, 226, 153, 0.32);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .hero-kicker {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 19px;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
         }
         .hero h1 {
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: clamp(28px, 5vw, 48px);
-            color: #ffffff;
+            font-size: clamp(28px, 5vw, 46px);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 
-                -2px -2px 0 #1e3a8a,  
-                 2px -2px 0 #1e3a8a,
-                -2px  2px 0 #1e3a8a,
-                 2px  2px 0 #1e3a8a,
-                 0px  5px 15px rgba(30, 58, 138, 0.35);
+            letter-spacing: 1.5px;
+            background: linear-gradient(180deg, #fff6d6 0%, #ecc46b 65%, #c59333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
             line-height: 1.15;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .hero p {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1e293b;
-            background: rgba(255, 255, 255, 0.65);
+            font-size: 15px;
+            font-weight: 600;
+            color: #e9efff;
+            background: rgba(11, 16, 33, 0.58);
+            border: 1px solid rgba(236, 196, 107, 0.35);
             display: inline-block;
-            padding: 6px 18px;
-            border-radius: 20px;
+            padding: 6px 20px;
+            border-radius: 999px;
         }
 
-        /* Основной контейнер */
         .container {
-            max-width: 1200px;
-            margin: -24px auto 40px;
+            max-width: 1220px;
+            margin: -28px auto 48px;
             padding: 0 16px;
             position: relative;
             z-index: 10;
@@ -118,235 +146,260 @@
             grid-template-columns: 1fr 1fr;
             border-radius: 16px 16px 0 0;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--card-border);
+            border-bottom: none;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
         }
         .era-btn {
             border: none;
-            padding: 18px 20px;
+            padding: 18px 22px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: clamp(14px, 2vw, 20px);
-            color: rgba(255,255,255,0.85);
+            font-size: clamp(14px, 2vw, 19px);
+            color: rgba(255, 255, 255, 0.8);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             transition: all 0.25s ease;
         }
         .era-btn[data-era="1"] {
-            background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%);
+            background: linear-gradient(90deg, #152554 0%, #2d4fa8 100%);
         }
         .era-btn[data-era="2"] {
-            background: linear-gradient(90deg, #581c87 0%, #a855f7 100%);
+            background: linear-gradient(90deg, #24174d 0%, #523299 100%);
         }
         .era-btn.active {
-            color: #fff;
-            box-shadow: inset 0 -4px 0 var(--gold-accent);
+            color: #fff6d6;
+            box-shadow: inset 0 -4px 0 var(--gold);
         }
         .era-btn:not(.active) {
-            opacity: 0.7;
-            filter: grayscale(20%);
+            opacity: 0.68;
         }
         .era-year {
-            background: #fef3c7;
-            color: #92400e;
+            background: rgba(236, 196, 107, 0.18);
+            border: 1px solid rgba(236, 196, 107, 0.55);
+            color: var(--gold-bright);
             font-size: 12px;
             padding: 3px 10px;
             border-radius: 12px;
             font-weight: 800;
+            white-space: nowrap;
         }
 
         /* Вкладки категорий */
         .tabs-bar {
-            background: #1f335c;
+            background: #101936;
+            border: 1px solid var(--card-border);
+            border-top: none;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            padding: 10px 16px 0;
-            border-radius: 0 0 12px 12px;
+            padding: 12px 16px 0;
+            border-radius: 0 0 14px 14px;
             margin-bottom: 24px;
-            box-shadow: 0 6px 16px rgba(31, 51, 92, 0.15);
         }
         .tab-btn {
-            background: rgba(255,255,255,0.08);
-            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid transparent;
             border-bottom: none;
-            color: #e2e8f0;
-            padding: 14px 12px;
+            color: var(--text-muted);
+            padding: 13px 12px;
             border-radius: 12px 12px 0 0;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             transition: all 0.2s;
         }
         .tab-btn:hover {
-            background: rgba(255,255,255,0.16);
+            background: rgba(236, 196, 107, 0.12);
+            color: #fff;
         }
         .tab-btn.active {
             background: var(--era-gradient);
-            color: #fff;
-            border-color: var(--gold-accent);
+            color: #fff6d6;
+            border-color: rgba(236, 196, 107, 0.65);
         }
         .tab-count {
-            background: rgba(255,255,255,0.9);
-            color: #1e293b;
+            background: rgba(11, 16, 33, 0.72);
+            border: 1px solid rgba(236, 196, 107, 0.45);
+            color: var(--gold-bright);
             font-size: 11px;
             padding: 2px 8px;
             border-radius: 10px;
             font-weight: 800;
         }
 
-        /* Сетка: Контент + Сайдбар */
+        /* Сетка */
         .main-layout {
             display: grid;
-            grid-template-columns: 1fr 290px;
+            grid-template-columns: 1fr 310px;
             gap: 24px;
             align-items: start;
         }
 
-        /* Белая панель контента */
         .content-panel, .sidebar-panel {
             background: var(--card-bg);
+            backdrop-filter: blur(10px);
             border-radius: 16px;
             padding: 24px;
-            box-shadow: 0 4px 16px rgba(31, 43, 72, 0.06);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
         }
 
         .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 22px;
-            font-weight: 800;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--gold-bright);
             margin-bottom: 16px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        /* Панель поиска и фильтров */
         .filters-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 20px;
         }
-        .search-input {
-            flex: 1;
-            min-width: 220px;
+        .search-input, .filter-select {
             padding: 10px 14px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid rgba(236, 196, 107, 0.32);
             border-radius: 10px;
+            background: rgba(10, 16, 34, 0.85);
+            color: var(--text-main);
             font-family: inherit;
             font-size: 14px;
             outline: none;
         }
-        .search-input:focus {
-            border-color: #3b82f6;
+        .search-input {
+            flex: 1;
+            min-width: 210px;
         }
-        .filter-select {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            background: #fff;
-            font-family: inherit;
-            font-size: 14px;
-            color: var(--text-dark);
-            cursor: pointer;
+        .search-input::placeholder {
+            color: #8896be;
+        }
+        .search-input:focus, .filter-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(236, 196, 107, 0.16);
         }
 
-        /* Сетка карточек историй */
         .stories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 16px;
         }
         .story-card {
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(236, 196, 107, 0.25);
             border-radius: 14px;
             padding: 16px;
             text-decoration: none;
             color: inherit;
-            background: #fff;
+            background: rgba(13, 21, 46, 0.85);
             display: flex;
             gap: 14px;
             align-items: center;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
         }
         .story-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(31, 43, 72, 0.08);
-            border-color: #93c5fd;
+            border-color: var(--gold);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
         }
         .unit-badge {
-            min-width: 64px;
-            height: 64px;
+            min-width: 66px;
+            height: 66px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: 11px;
+            font-size: 10px;
             text-align: center;
             color: #fff;
-            padding: 4px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            padding: 5px;
+            border: 1px solid rgba(255, 246, 214, 0.45);
         }
         .story-info h3 {
             font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
             margin-bottom: 4px;
-            color: var(--text-dark);
+            color: #fff;
         }
         .story-meta {
             font-size: 13px;
             color: var(--text-muted);
         }
-        .status-done { color: #059669; font-weight: 700; }
-        .status-wip { color: #d97706; font-weight: 700; }
+        .status-done { color: #6ee7b7; font-weight: 700; }
+        .status-wip { color: var(--gold-bright); font-weight: 700; }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 36px 20px;
+            border: 1px dashed rgba(236, 196, 107, 0.35);
+            border-radius: 14px;
+            background: rgba(11, 17, 36, 0.55);
+            color: var(--text-muted);
+        }
+        .empty-state strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
 
         /* Сайдбар */
         .progress-bar-wrap {
-            background: #e2e8f0;
+            background: rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             height: 10px;
             overflow: hidden;
-            margin: 8px 0 20px;
+            margin: 8px 0 22px;
         }
         .progress-bar-fill {
-            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            background: linear-gradient(90deg, #4b73e8, var(--gold));
             height: 100%;
-            width: 94%;
+            width: 0%;
             border-radius: 10px;
+            transition: width 0.3s ease;
         }
         .unit-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             margin-bottom: 24px;
         }
         .unit-tag {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
+            background: rgba(14, 23, 51, 0.9);
+            border: 1px solid rgba(236, 196, 107, 0.3);
+            color: #e6ecff;
             padding: 5px 10px;
-            border-radius: 8px;
+            border-radius: 9px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s;
         }
-        .unit-tag:hover {
-            background: #e2e8f0;
+        .unit-tag:hover, .unit-tag.active {
+            background: linear-gradient(90deg, #2d4fa8, #7d5d24);
+            border-color: var(--gold-bright);
+            color: #fff6d6;
         }
         .sidebar-links {
             list-style: none;
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid rgba(236, 196, 107, 0.22);
             padding-top: 16px;
         }
         .sidebar-links li {
@@ -354,7 +407,7 @@
         }
         .sidebar-links a {
             text-decoration: none;
-            color: var(--text-dark);
+            color: var(--text-muted);
             font-size: 14px;
             font-weight: 600;
             display: flex;
@@ -362,11 +415,10 @@
             gap: 8px;
         }
         .sidebar-links a:hover {
-            color: #2563eb;
+            color: var(--gold-bright);
         }
 
-        /* Адаптивность для телефонов */
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .main-layout { grid-template-columns: 1fr; }
             .era-switcher { grid-template-columns: 1fr; }
             .tabs-bar { grid-template-columns: 1fr; border-radius: 0; padding: 10px; }
@@ -376,34 +428,30 @@
 </head>
 <body class="era-1">
 
-    <!-- Верхняя полоска в стиле GitHub -->
     <header class="top-bar">
-        <div class="repo-name">⭐ enstars-ru / translation-archive</div>
+        <div class="repo-name">♛ enstars-ru / translation-archive</div>
         <span class="badge-top">GitHub Pages</span>
-        <span class="badge-top">v1.0</span>
-        <span class="badge-top">Обновлено: сегодня</span>
+        <span class="badge-top">Leo Tsukinaga Edition</span>
     </header>
 
-    <!-- Главный баннер -->
     <section class="hero">
+        <div class="hero-kicker">«Озари сцену новой мелодией»</div>
         <h1>Архив переводов<br>Ensemble Stars!</h1>
         <p>Полное собрание переводов историй на русский язык • От фанатов для фанатов</p>
     </section>
 
     <main class="container">
-        <!-- Переключатель Эр -->
         <div class="era-switcher">
             <button class="era-btn active" data-era="1" onclick="switchEra('1')">
-                <span>✨ Эра (!) — Yumenosaki Era</span>
-                <span class="era-year">★ 2015–2020</span>
+                <span>♩ Эра (!) — Yumenosaki Era</span>
+                <span class="era-year">♛ 2015–2020</span>
             </button>
             <button class="era-btn" data-era="2" onclick="switchEra('2')">
-                <span>💎 Эра (!!) — Ensemble Square Era</span>
-                <span class="era-year">★ 2020–н.в.</span>
+                <span>♬ Эра (!!) — Ensemble Square Era</span>
+                <span class="era-year">♛ 2020–н.в.</span>
             </button>
         </div>
 
-        <!-- Три вкладки категорий -->
         <div class="tabs-bar">
             <button class="tab-btn active" data-tab="main" onclick="switchTab('main')">
                 <span>📖 Основная История</span>
@@ -419,22 +467,14 @@
             </button>
         </div>
 
-        <!-- Основная рабочая область -->
         <div class="main-layout">
-            <!-- Левая часть: Список историй -->
             <section class="content-panel">
                 <h2 class="section-title" id="current-tab-title">Основная История</h2>
 
                 <div class="filters-bar">
                     <input type="text" id="search-input" class="search-input" placeholder="🔍 Поиск по названию, главе или юниту..." oninput="renderStories()">
-                    <select id="unit-filter" class="filter-select" onchange="renderStories()">
+                    <select id="unit-filter" class="filter-select" onchange="syncUnitFilter()">
                         <option value="all">Все юниты</option>
-                        <option value="Trickstar">Trickstar</option>
-                        <option value="fine">fine</option>
-                        <option value="UNDEAD">UNDEAD</option>
-                        <option value="Knights">Knights</option>
-                        <option value="2wink">2wink</option>
-                        <option value="ALKALOID">ALKALOID</option>
                     </select>
                     <select id="status-filter" class="filter-select" onchange="renderStories()">
                         <option value="all">Любой статус</option>
@@ -443,62 +483,54 @@
                     </select>
                 </div>
 
-                <div class="stories-grid" id="stories-container">
-                    <!-- Карточки подставляются автоматически через JavaScript -->
-                </div>
+                <div class="stories-grid" id="stories-container"></div>
             </section>
 
-            <!-- Правая часть: Сайдбар -->
             <aside class="sidebar-panel">
-                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px;">Общий прогресс: 94%</h3>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--gold-bright);" id="progress-label">
+                    Прогресс переводов: 0%
+                </h3>
                 <div class="progress-bar-wrap">
-                    <div class="progress-bar-fill"></div>
+                    <div class="progress-bar-fill" id="progress-fill"></div>
                 </div>
 
-                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 15px; margin-bottom: 10px;">Быстрый фильтр по юнитам</h3>
-                <div class="unit-tags">
-                    <span class="unit-tag" onclick="quickUnit('all')">Все</span>
-                    <span class="unit-tag" onclick="quickUnit('Trickstar')">Trickstar</span>
-                    <span class="unit-tag" onclick="quickUnit('Knights')">Knights</span>
-                    <span class="unit-tag" onclick="quickUnit('UNDEAD')">UNDEAD</span>
-                    <span class="unit-tag" onclick="quickUnit('fine')">fine</span>
-                    <span class="unit-tag" onclick="quickUnit('ALKALOID')">ALKALOID</span>
-                </div>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 14px; margin-bottom: 10px; color: #dce4fa;">
+                    Юниты
+                </h3>
+                <div class="unit-tags" id="unit-tags"></div>
 
                 <ul class="sidebar-links">
-                    <li><a href="#">📚 Как читать / FAQ</a></li>
-                    <li><a href="#">🐙 GitHub Репозиторий</a></li>
-                    <li><a href="#">⚠️ Нашли ошибку? (Issues)</a></li>
+                    <li><a href="#">🎼 Как читать / FAQ</a></li>
+                    <li><a href="https://github.com/Chumeva/enstars-archive" target="_blank" rel="noopener">🐙 GitHub Репозиторий</a></li>
+                    <li><a href="https://github.com/Chumeva/enstars-archive/issues" target="_blank" rel="noopener">⚠️ Нашли ошибку? (Issues)</a></li>
                 </ul>
             </aside>
         </div>
     </main>
 
     <script>
-        // --- БАЗА ДАННЫХ ВАШИХ ПЕРЕВОДОВ ---
-        // Просто добавляйте сюда новые объекты по образцу!
-        const storiesData = [
-            // === ЭРА (!) ===
-            { era: "1", tab: "main", title: "Том 1: Начало легенды", chapters: "Главы 1–20", unit: "Trickstar", color: "#ef4444", status: "Завершён", link: "#" },
-            { era: "1", tab: "main", title: "Том 2: Фестиваль S1", chapters: "Главы 21–45", unit: "Trickstar", color: "#f97316", status: "Завершён", link: "#" },
-            { era: "1", tab: "main", title: "Том 3: Мятеж и триумф", chapters: "Главы 46–80", unit: "fine", color: "#eab308", status: "Завершён", link: "#" },
-            { era: "1", tab: "main", title: "Том 4: Финал весеннего сезона", chapters: "Главы 81–126", unit: "2wink", color: "#ec4899", status: "Завершён", link: "#" },
-
-            { era: "1", tab: "events", title: "Ивент: Checkmate", chapters: "24 главы", unit: "Knights", color: "#1e40af", status: "Завершён", link: "#" },
-            { era: "1", tab: "events", title: "Ивент: Crossroad", chapters: "18 глав", unit: "UNDEAD", color: "#6b21a8", status: "В процессе", link: "#" },
-
-            { era: "1", tab: "idol", title: "Хокуто Хидака — Истории карт", chapters: "12 историй", unit: "Trickstar", color: "#2563eb", status: "Завершён", link: "#" },
-            { era: "1", tab: "idol", title: "Рэй Сакума — Истории карт", chapters: "15 историй", unit: "UNDEAD", color: "#4c1d95", status: "В процессе", link: "#" },
-
-            // === ЭРА (!!) ===
-            { era: "2", tab: "main", title: "Глава 1: Новый рассвет", chapters: "Главы 1–35", unit: "ALKALOID", color: "#0284c7", status: "Завершён", link: "#" },
-            { era: "2", tab: "main", title: "Глава 2: План MDM", chapters: "Главы 36–70", unit: "Trickstar", color: "#dc2626", status: "В процессе", link: "#" },
-
-            { era: "2", tab: "events", title: "Ивент: Bigbang Reflection", chapters: "20 глав", unit: "Trickstar", color: "#f97316", status: "Завершён", link: "#" },
-            { era: "2", tab: "events", title: "Ивент: Nightless City", chapters: "22 главы", unit: "ALKALOID", color: "#0d9488", status: "Завершён", link: "#" },
-
-            { era: "2", tab: "idol", title: "Хииро Амаги — Истории карт", chapters: "8 историй", unit: "ALKALOID", color: "#e11d48", status: "Завершён", link: "#" }
+        const UNITS = [
+            { name: "fine", color: "#9b8b46" },
+            { name: "Trickstar", color: "#b83b2d" },
+            { name: "RYUSEITAI", color: "#a8242e" },
+            { name: "ALKALOID", color: "#2d5ea8" },
+            { name: "Eden", color: "#3b6e5c" },
+            { name: "Valkyrie", color: "#6b2737" },
+            { name: "2wink", color: "#2d7fa8" },
+            { name: "Crazy:B", color: "#4a4e59" },
+            { name: "UNDEAD", color: "#4e286e" },
+            { name: "Ra*bits", color: "#5e87c4" },
+            { name: "AKATSUKI", color: "#8c2d27" },
+            { name: "MELLOW DEAR US", color: "#8f4b78" },
+            { name: "Knights", color: "#263b80" },
+            { name: "Switch", color: "#2b7a6b" },
+            { name: "MaM", color: "#4b698a" },
+            { name: "Special for Princess!", color: "#9c5a7e" }
         ];
+
+        // Добавляйте ваши переводы сюда:
+        // { era: "1" | "2", tab: "main" | "events" | "idol", title: "...", chapters: "...", unit: "Knights", status: "Завершён" | "В процессе", link: "https://..." }
+        const storiesData = [];
 
         let currentEra = "1";
         let currentTab = "main";
@@ -509,6 +541,24 @@
             idol: "Айдол Стори"
         };
 
+        function initUnitsUI() {
+            const select = document.getElementById("unit-filter");
+            const tagsWrap = document.getElementById("unit-tags");
+
+            UNITS.forEach(u => {
+                const opt = document.createElement("option");
+                opt.value = u.name;
+                opt.textContent = u.name;
+                select.appendChild(opt);
+            });
+
+            tagsWrap.innerHTML =
+                `<button type="button" class="unit-tag active" data-unit="all" onclick="quickUnit('all')">Все</button>` +
+                UNITS.map(u =>
+                    `<button type="button" class="unit-tag" data-unit="${u.name}" onclick="quickUnit('${u.name}')">${u.name}</button>`
+                ).join("");
+        }
+
         function switchEra(era) {
             currentEra = era;
             document.body.className = "era-" + era;
@@ -516,6 +566,7 @@
                 btn.classList.toggle("active", btn.dataset.era === era);
             });
             updateCounts();
+            updateProgress();
             renderStories();
         }
 
@@ -530,7 +581,20 @@
 
         function quickUnit(unit) {
             document.getElementById("unit-filter").value = unit;
+            highlightUnitTag(unit);
             renderStories();
+        }
+
+        function syncUnitFilter() {
+            const unit = document.getElementById("unit-filter").value;
+            highlightUnitTag(unit);
+            renderStories();
+        }
+
+        function highlightUnitTag(unit) {
+            document.querySelectorAll(".unit-tag").forEach(tag => {
+                tag.classList.toggle("active", tag.dataset.unit === unit);
+            });
         }
 
         function updateCounts() {
@@ -540,8 +604,21 @@
             });
         }
 
+        function updateProgress() {
+            const eraItems = storiesData.filter(s => s.era === currentEra);
+            const done = eraItems.filter(s => s.status === "Завершён").length;
+            const pct = eraItems.length ? Math.round((done / eraItems.length) * 100) : 0;
+            document.getElementById("progress-label").textContent = `Прогресс переводов: ${pct}%`;
+            document.getElementById("progress-fill").style.width = `${pct}%`;
+        }
+
+        function getUnitColor(unitName) {
+            const found = UNITS.find(u => u.name === unitName);
+            return found ? found.color : "#263b80";
+        }
+
         function renderStories() {
-            const search = document.getElementById("search-input").value.toLowerCase();
+            const search = document.getElementById("search-input").value.trim().toLowerCase();
             const unitFilter = document.getElementById("unit-filter").value;
             const statusFilter = document.getElementById("status-filter").value;
             const container = document.getElementById("stories-container");
@@ -549,28 +626,38 @@
             const filtered = storiesData.filter(item => {
                 const matchEra = item.era === currentEra;
                 const matchTab = item.tab === currentTab;
-                const matchSearch = item.title.toLowerCase().includes(search) || item.unit.toLowerCase().includes(search);
+                const matchSearch =
+                    !search ||
+                    item.title.toLowerCase().includes(search) ||
+                    item.unit.toLowerCase().includes(search) ||
+                    (item.chapters && item.chapters.toLowerCase().includes(search));
                 const matchUnit = unitFilter === "all" || item.unit === unitFilter;
                 const matchStatus = statusFilter === "all" || item.status === statusFilter;
                 return matchEra && matchTab && matchSearch && matchUnit && matchStatus;
             });
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="color: #64748b; grid-column: 1/-1; padding: 20px 0;">По вашему запросу историй пока не найдено.</p>`;
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <strong>Партитура пока пуста</strong>
+                        Добавьте свои переводы в массив <code>storiesData</code> в файле <code>index.html</code> — они появятся здесь автоматически.
+                    </div>
+                `;
                 return;
             }
 
             container.innerHTML = filtered.map(item => `
-                <a href="${item.link}" class="story-card">
-                    <div class="unit-badge" style="background-color: ${item.color}">
+                <a href="${item.link || '#'}" class="story-card" target="_blank" rel="noopener">
+                    <div class="unit-badge" style="background-color: ${getUnitColor(item.unit)}">
                         ${item.unit}
                     </div>
                     <div class="story-info">
                         <h3>${item.title}</h3>
                         <div class="story-meta">
-                            ${item.chapters} • 
+                            ${item.chapters || ""}
+                            ${item.chapters ? " • " : ""}
                             <span class="${item.status === 'Завершён' ? 'status-done' : 'status-wip'}">
-                                ${item.status}
+                                ${item.status || "В процессе"}
                             </span>
                         </div>
                     </div>
@@ -578,8 +665,9 @@
             `).join("");
         }
 
-        // Запуск при загрузке
+        initUnitsUI();
         updateCounts();
+        updateProgress();
         renderStories();
     </script>
 </body>
